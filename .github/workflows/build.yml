@@ -1,4 +1,4 @@
-name: Yoo Configurator Build
+name: Yoo Configurator Build and Deploy
 
 on:
   push:
@@ -23,3 +23,10 @@ jobs:
         run: npm run astryx -- component Button Card Heading Text VStack --props
       - name: Build production bundle
         run: npm run build
+      - name: Deploy to Cloudflare Workers
+        if: ${{ github.event_name != 'pull_request' && secrets.CLOUDFLARE_API_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: '52f1f488bd3aa0f0f88f7363fb2a7bdb'
+          command: deploy --config wrangler.jsonc
