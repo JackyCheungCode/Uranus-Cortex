@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { Card } from '@astryxdesign/core/Card';
 import { Heading } from '@astryxdesign/core/Heading';
-import { Stack } from '@astryxdesign/core/Stack';
+import { VStack } from '@astryxdesign/core/VStack';
 import { Text } from '@astryxdesign/core/Text';
 import WheelScene from './components/WheelScene.jsx';
 
@@ -41,7 +41,7 @@ export default function App() {
           <div className="viewer-footer"><span>YOO / FORGED COLLECTION</span><span>3D PREVIEW · CONCEPT MODEL</span></div>
         </section>
         <aside className="controls">
-          <Stack gap="lg">
+          <VStack gap="lg">
             <div><div className="eyebrow">01 / MODEL</div><Heading level={3}>Choose your wheel</Heading><Text color="secondary">Switch models at any time in the configurator.</Text></div>
             <div className="model-list">
               {wheelModels.map((item, index) => (
@@ -70,14 +70,14 @@ export default function App() {
               </div>
             </div>
             <Card>
-              <Stack gap="sm">
+              <VStack gap="sm">
                 <div className="eyebrow">CURRENT CONFIGURATION</div>
                 <Heading level={3}>{model.name}</Heading>
                 <Text color="secondary">{diameter}" · {finish.name}</Text>
                 <Button variant="primary" label="Continue configuration" />
-              </Stack>
+              </VStack>
             </Card>
-          </Stack>
+          </VStack>
         </aside>
       </div>
       <footer className="footer"><span>YOO FORGED WHEELS</span><span>DESIGN YOUR OWN FITMENT</span></footer>
