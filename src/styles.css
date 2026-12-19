@@ -1,7 +1,7 @@
-@import '@astryxdesign/theme-neutral/fonts.css';
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
 @import '@astryxdesign/theme-neutral/theme.css';
+@import '@astryxdesign/theme-neutral/fonts.css';
 
 :root { color-scheme: dark; font-family: var(--font-family-body), Inter, sans-serif; }
 * { box-sizing: border-box; }
